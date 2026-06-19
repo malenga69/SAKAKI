@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - SAKAKI BIOGAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .heading { font-family: 'Playfair Display', sans-serif; }
+    </style>
+    <script src="auth.js"></script>
+    <script src="ai-chat.js"></script>
+</head>
+<body class="bg-emerald-50">
+
+        <!-- THEME PICKER -->
+        <div id="themePicker" class="theme-picker">
+            <button id="themeToggleBtn" class="theme-toggle" aria-label="Choose theme">ðŸŽ¨</button>
+            <div id="themePanel" class="theme-panel hidden" aria-hidden="true">
+                <div class="panel-header">Theme colors</div>
+                <div class="swatches">
+                    <button class="swatch" data-color="#10b981" style="background:#10b981"></button>
+                    <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+                    <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+                    <button class="swatch" data-color="#f43f5e" style="background:#f43f5e"></button>
+                    <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                    <button class="swatch" data-color="#6b7280" style="background:#6b7280"></button>
+                </div>
+                <div class="mode-toggle">
+                    <label><input type="checkbox" id="darkToggle"> Dark mode</label>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                const panel = document.getElementById('themePanel'), btn = document.getElementById('themeToggleBtn');
+                const swatches = document.querySelectorAll('.swatch'), darkToggle = document.getElementById('darkToggle');
+                function applyColor(c){ document.documentElement.style.setProperty('--emerald-700', c); localStorage.setItem('siteColor', c); }
+                function applyMode(d){ if(d){ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('siteDark','1'); } else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('siteDark'); } }
+                btn.addEventListener('click', ()=>{ panel.classList.toggle('hidden'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')); });
+                swatches.forEach(s=> s.addEventListener('click', (e)=> applyColor(e.target.dataset.color)));
+                darkToggle.addEventListener('change',(e)=> applyMode(e.target.checked));
+                // load saved
+                const savedColor = localStorage.getItem('siteColor'); if(savedColor) applyColor(savedColor);
+                const savedDark = localStorage.getItem('siteDark'); if(savedDark) { darkToggle.checked = true; applyMode(true); }
+            })();
+        </script>
+
+        <!-- COW LOADING ANIMATION -->
+        <div id="cowLoading" class="cow-loading-spinner">
+                <div class="cow-emoji">ðŸ„</div>
+                <div class="loading-text">LOADING</div>
+                <div class="loading-subtext">Powering up SAKAKI Biogas...</div>
+        </div>
+
+    <!-- NAV -->
+    <nav class="site-nav bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <button onclick="history.back()" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-800 text-sm font-medium">
+                    <span class="text-3xl leading-none">â†</span>
+                </button>
+
+                <div class="flex justify-center">
+                    <img src="sakaki-logo.jpg" alt="SAKAKI BIOGAS" class="h-16 w-auto">
+                </div>
+
+                <button id="menu-button" class="text-4xl text-emerald-700 hover:text-emerald-800">â‹®</button>
+            </div>
+
+            <div id="dropdown-menu" class="hidden absolute right-6 mt-2 bg-white shadow-2xl rounded-3xl py-4 w-56 z-50 border">
+                <a href="index.html" class="block px-6 py-3 hover:bg-emerald-50">Home</a>
+                <a href="about.html" class="block px-6 py-3 hover:bg-emerald-50">About</a>
+                <a href="services.html" class="block px-6 py-3 hover:bg-emerald-50">Services</a>
+                <a href="projects.html" class="block px-6 py-3 hover:bg-emerald-50">Projects</a>
+                <a href="dashboard.html" class="block px-6 py-3 hover:bg-emerald-50">Dashboard</a>
+                <a href="signup.html" class="auth-sign-up block px-6 py-3 hover:bg-emerald-50 class="auth-sign-up"">Sign Up</a>
+                <a href="signin.html" class="auth-sign-in block px-6 py-3 hover:bg-emerald-50 font-semibold class="auth-sign-in"">Sign In</a>
+                <a id="signOutButton" href="#" class="auth-sign-out hidden block px-6 py-3 hover:bg-emerald-50 hidden class="auth-sign-out hidden"">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-md mx-auto mt-12 px-6">
+        <div class="bg-white rounded-3xl shadow-xl p-10 border border-emerald-200">
+            <h2 class="heading text-4xl font-bold text-center text-emerald-900 mb-8">Welcome Back</h2>
+            
+            <form id="signinForm" class="space-y-6">
+                <input type="email" id="email" placeholder="Email Address" required 
+                       class="w-full px-5 py-4 border border-emerald-200 rounded-2xl focus:outline-none focus:border-emerald-500">
+
+                <input type="password" id="password" placeholder="Password" required 
+                       class="w-full px-5 py-4 border border-emerald-200 rounded-2xl focus:outline-none focus:border-emerald-500">
+
+                <div class="flex justify-end">
+                    <a href="#" onclick="forgotPassword()" class="text-emerald-700 hover:underline text-sm">Forgot Password?</a>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-5 rounded-3xl font-semibold text-lg transition">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="text-center mt-6 text-emerald-600">
+                Don't have an account? 
+                <a href="signup.html" class="auth-sign-up text-emerald-700 font-medium hover:underline class="auth-sign-up"">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Cow Loading Animation - Show immediately and hide after page loads
+        const cowLoading = document.getElementById('cowLoading');
+        
+        // Hide animation when page fully loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 600);
+            });
+        } else {
+            cowLoading.classList.add('hidden');
+        }
+
+        // Also hide on window load for cached pages
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                cowLoading.classList.add('hidden');
+            }, 600);
+        });
+
+        // Hide when clicking back button
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Menu Toggle
+        const menuBtn = document.getElementById('menu-button');
+        const dropdown = document.getElementById('dropdown-menu');
+        menuBtn.addEventListener('click', (e) => { 
+            e.stopPropagation(); 
+            dropdown.classList.toggle('hidden'); 
+        });
+        document.addEventListener('click', () => dropdown.classList.add('hidden'));
+
+                // Sign In - validate account and session
+        const signinForm = document.getElementById("signinForm");
+        if (auth.getCurrentUser()) {
+            window.location.href = "index.html";
+        }
+
+        signinForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const account = auth.getAccount();
+            if (!account) {
+                alert("No account found. Please sign up first.");
+                window.location.href = "signup.html";
+                return;
+            }
+            if (email !== account.email || password !== account.password) {
+                alert("Email or password is incorrect. Please try again.");
+                return;
+            }
+            auth.setCurrentUser({ email: account.email, fullName: account.fullName });
+            alert("✅ Login successful! Redirecting now...");
+            window.location.href = "index.html";
+        });
+
+        // Forgot Password
+        function forgotPassword() {
+            const email = prompt("Enter your registered email:");
+            if (email) {
+                alert(`✅ Password reset link has been sent to:\n${email}`);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+

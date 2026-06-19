@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SAKAKI BIOGAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .heading { font-family: 'Playfair Display', sans-serif; }
+    </style>
+    <script src="auth.js"></script>
+    <script src="ai-chat.js"></script>
+</head>
+<body class="bg-emerald-50">
+
+        <!-- THEME PICKER -->
+        <div id="themePicker" class="theme-picker">
+            <button id="themeToggleBtn" class="theme-toggle" aria-label="Choose theme">ðŸŽ¨</button>
+            <div id="themePanel" class="theme-panel hidden" aria-hidden="true">
+                <div class="panel-header">Theme colors</div>
+                <div class="swatches">
+                    <button class="swatch" data-color="#10b981" style="background:#10b981"></button>
+                    <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+                    <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+                    <button class="swatch" data-color="#f43f5e" style="background:#f43f5e"></button>
+                    <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                    <button class="swatch" data-color="#6b7280" style="background:#6b7280"></button>
+                </div>
+                <div class="mode-toggle">
+                    <label><input type="checkbox" id="darkToggle"> Dark mode</label>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                const panel = document.getElementById('themePanel'), btn = document.getElementById('themeToggleBtn');
+                const swatches = document.querySelectorAll('.swatch'), darkToggle = document.getElementById('darkToggle');
+                function applyColor(c){ document.documentElement.style.setProperty('--emerald-700', c); localStorage.setItem('siteColor', c); }
+                function applyMode(d){ if(d){ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('siteDark','1'); } else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('siteDark'); } }
+                btn.addEventListener('click', ()=>{ panel.classList.toggle('hidden'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')); });
+                swatches.forEach(s=> s.addEventListener('click', (e)=> applyColor(e.target.dataset.color)));
+                darkToggle.addEventListener('change',(e)=> applyMode(e.target.checked));
+                // load saved
+                const savedColor = localStorage.getItem('siteColor'); if(savedColor) applyColor(savedColor);
+                const savedDark = localStorage.getItem('siteDark'); if(savedDark) { darkToggle.checked = true; applyMode(true); }
+            })();
+        </script>
+
+        <!-- COW LOADING ANIMATION -->
+        <div id="cowLoading" class="cow-loading-spinner">
+                <div class="cow-emoji">ðŸ„</div>
+                <div class="loading-text">LOADING</div>
+                <div class="loading-subtext">Powering up SAKAKI Biogas...</div>
+        </div>
+
+    <!-- NAV -->
+    <nav class="site-nav bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <button onclick="history.back()" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-800 text-sm font-medium">
+                    <span class="text-3xl leading-none">â†</span>
+                </button>
+
+                <div class="flex justify-center">
+                    <img src="sakaki-logo.jpg" alt="SAKAKI BIOGAS" class="h-16 w-auto">
+                </div>
+
+                <button id="menu-button" class="text-4xl text-emerald-700 hover:text-emerald-800">â‹®</button>
+            </div>
+
+            <div id="dropdown-menu" class="hidden absolute right-6 mt-2 bg-white shadow-2xl rounded-3xl py-4 w-56 z-50 border">
+                <a href="index.html" class="block px-6 py-3 hover:bg-emerald-50">Home</a>
+                <a href="about.html" class="block px-6 py-3 hover:bg-emerald-50">About</a>
+                <a href="services.html" class="block px-6 py-3 hover:bg-emerald-50">Services</a>
+                <a href="projects.html" class="block px-6 py-3 hover:bg-emerald-50">Projects</a>
+                <a href="dashboard.html" class="block px-6 py-3 hover:bg-emerald-50">Dashboard</a>
+                <a href="signup.html" class="auth-sign-up block px-6 py-3 hover:bg-emerald-50 font-semibold class="auth-sign-up"">Sign Up</a>
+                <a href="signin.html" class="auth-sign-in block px-6 py-3 hover:bg-emerald-50 class="auth-sign-in"">Sign In</a>
+                <a id="signOutButton" href="#" class="auth-sign-out hidden block px-6 py-3 hover:bg-emerald-50 hidden class="auth-sign-out hidden"">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-md mx-auto mt-12 px-6">
+        <div class="bg-white rounded-3xl shadow-xl p-10 border border-emerald-200">
+            <h2 class="heading text-4xl font-bold text-center text-emerald-900 mb-8">Create Account</h2>
+
+            <form id="signupForm" class="space-y-6">
+                <input type="text" id="fullName" placeholder="Full Name" required class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                <input type="email" id="email" placeholder="Email Address" required class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                <input type="tel" id="phone" placeholder="Phone Number" required class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                <input type="text" id="location" placeholder="Location" required class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                
+                <div class="relative">
+                    <input aria-label="Password" type="password" id="password" placeholder="Password (min 8 characters)" required minlength="8" class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                    <button type="button" id="togglePassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600 hover:text-emerald-800" aria-label="Toggle password visibility">ðŸ‘ï¸</button>
+                </div>
+                <div id="passwordHelp" class="text-sm text-red-600 hidden">Password must be at least 8 characters.</div>
+
+                <div class="relative">
+                    <input aria-label="Confirm password" type="password" id="confirmPassword" placeholder="Confirm Password" required class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                </div>
+                <div id="confirmHelp" class="text-sm text-red-600 hidden">Passwords do not match.</div>
+
+                <div id="strength" class="mt-2 h-2 w-full bg-emerald-100 rounded-full overflow-hidden">
+                    <div id="strengthBar" class="h-full bg-emerald-600 w-0"></div>
+                </div>
+
+                <select id="referral" class="w-full px-5 py-4 border border-emerald-200 rounded-2xl">
+                    <option value="">Where did you hear about us?</option>
+                    <option value="google">Google</option>
+                    <option value="friend">Friend</option>
+                    <option value="county">County Government</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-5 rounded-3xl font-semibold text-lg">
+                    Sign Up
+                </button>
+            </form>
+
+            <p class="text-center mt-6 text-emerald-600">
+                Already have an account? 
+                <a href="signin.html" class="auth-sign-in text-emerald-700 font-medium hover:underline class="auth-sign-in"">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Cow Loading Animation - Show immediately and hide after page loads
+        const cowLoading = document.getElementById('cowLoading');
+        
+        // Hide animation when page fully loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 600);
+            });
+        } else {
+            cowLoading.classList.add('hidden');
+        }
+
+        // Also hide on window load for cached pages
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                cowLoading.classList.add('hidden');
+            }, 600);
+        });
+
+        // Hide when clicking back button
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Menu
+        const menuBtn = document.getElementById('menu-button');
+        const dropdown = document.getElementById('dropdown-menu');
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('hidden'); });
+        document.addEventListener('click', () => dropdown.classList.add('hidden'));
+
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const passwordHelp = document.getElementById('passwordHelp');
+        const confirmHelp = document.getElementById('confirmHelp');
+        const strengthBar = document.getElementById('strengthBar');
+
+        document.getElementById('togglePassword').addEventListener('click', () => {
+            const t = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = t;
+        });
+
+        function calcStrength(pw) {
+            let score = 0;
+            if (pw.length >= 8) score += 1;
+            if (/[A-Z]/.test(pw)) score += 1;
+            if (/[0-9]/.test(pw)) score += 1;
+            if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+            return score; // 0-4
+        }
+
+        passwordInput.addEventListener('input', () => {
+            const s = calcStrength(passwordInput.value);
+            const width = (s / 4) * 100;
+            strengthBar.style.width = width + '%';
+            if (s < 2) strengthBar.classList.remove('bg-emerald-600'), strengthBar.classList.add('bg-red-500');
+            else strengthBar.classList.remove('bg-red-500'), strengthBar.classList.add('bg-emerald-600');
+
+            passwordHelp.classList.toggle('hidden', passwordInput.value.length >= 8);
+        });
+
+        confirmInput.addEventListener('input', () => {
+            confirmHelp.classList.toggle('hidden', confirmInput.value === passwordInput.value);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const referral = document.getElementById('referral').value;
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+
+            if (auth.getCurrentUser()) {
+                alert('You are already signed in. Redirecting to Home.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            if (auth.getAccount()) {
+                alert('An account already exists. Please sign in.');
+                window.location.href = 'signin.html';
+                return;
+            }
+
+            let ok = true;
+            if (password.length < 8) { passwordHelp.classList.remove('hidden'); ok = false; }
+            else passwordHelp.classList.add('hidden');
+
+            if (password !== confirm) { confirmHelp.classList.remove('hidden'); ok = false; }
+            else confirmHelp.classList.add('hidden');
+
+            if (!ok) return;
+
+            const account = {
+                fullName,
+                email,
+                phone,
+                location,
+                referral,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            auth.setAccount(account);
+            auth.setCurrentUser({ email: account.email, fullName: account.fullName });
+
+            const btn = this.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Creating account...';
+
+            const success = document.createElement('div');
+            success.className = 'mt-4 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg';
+            success.textContent = `✓ Account created! Welcome, ${fullName}. Redirecting to Home...`;
+            this.appendChild(success);
+
+            setTimeout(() => { window.location.href = 'index.html'; }, 1400);
+        });
+    </script>
+</body>
+</html>
+
+
+

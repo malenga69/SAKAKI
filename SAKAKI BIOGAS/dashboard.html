@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SAKAKI BIOGAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .heading { font-family: 'Playfair Display', sans-serif; }
+    </style>
+    <script src="auth.js"></script>
+    <script src="ai-chat.js"></script>
+</head>
+<body class="bg-emerald-50">
+
+<!-- Simple client-side admin password gate (password: 5000) -->
+<script>
+    (function(){
+        const REQUIRED = '5000';
+        try {
+            if (sessionStorage.getItem('admin-authed') === '1') return;
+            const pw = prompt('Enter admin password:');
+            if (pw === REQUIRED) { sessionStorage.setItem('admin-authed','1'); return; }
+            alert('Access denied');
+            window.location.href = 'signin.html';
+        } catch (e) {
+            // fallback - redirect
+            window.location.href = 'signin.html';
+        }
+    })();
+</script>
+
+        <!-- THEME PICKER -->
+        <div id="themePicker" class="theme-picker">
+            <button id="themeToggleBtn" class="theme-toggle" aria-label="Choose theme">ðŸŽ¨</button>
+            <div id="themePanel" class="theme-panel hidden" aria-hidden="true">
+                <div class="panel-header">Theme colors</div>
+                <div class="swatches">
+                    <button class="swatch" data-color="#10b981" style="background:#10b981"></button>
+                    <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+                    <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+                    <button class="swatch" data-color="#f43f5e" style="background:#f43f5e"></button>
+                    <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                    <button class="swatch" data-color="#6b7280" style="background:#6b7280"></button>
+                </div>
+                <div class="mode-toggle">
+                    <label><input type="checkbox" id="darkToggle"> Dark mode</label>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                const panel = document.getElementById('themePanel'), btn = document.getElementById('themeToggleBtn');
+                const swatches = document.querySelectorAll('.swatch'), darkToggle = document.getElementById('darkToggle');
+                function applyColor(c){ document.documentElement.style.setProperty('--emerald-700', c); localStorage.setItem('siteColor', c); }
+                function applyMode(d){ if(d){ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('siteDark','1'); } else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('siteDark'); } }
+                btn.addEventListener('click', ()=>{ panel.classList.toggle('hidden'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')); });
+                swatches.forEach(s=> s.addEventListener('click', (e)=> applyColor(e.target.dataset.color)));
+                darkToggle.addEventListener('change',(e)=> applyMode(e.target.checked));
+                // load saved
+                const savedColor = localStorage.getItem('siteColor'); if(savedColor) applyColor(savedColor);
+                const savedDark = localStorage.getItem('siteDark'); if(savedDark) { darkToggle.checked = true; applyMode(true); }
+            })();
+        </script>
+
+                <!-- COW LOADING ANIMATION -->
+                <div id="cowLoading" class="cow-loading-spinner">
+                                <div class="cow-emoji">ðŸ„</div>
+                                <div class="loading-text">LOADING</div>
+                                <div class="loading-subtext">Powering up SAKAKI Biogas...</div>
+                </div>
+
+        <script>
+        (function(){
+            const cowLoading = document.getElementById('cowLoading');
+            if (!cowLoading) return;
+            function hideCow(){ cowLoading.classList.add('hidden'); }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => setTimeout(hideCow, 600));
+            } else {
+                hideCow();
+            }
+            window.addEventListener('load', () => setTimeout(hideCow, 600));
+            window.addEventListener('pageshow', (e) => { if (e.persisted) setTimeout(hideCow, 300); });
+        })();
+        </script>
+
+    <!-- NAV -->
+    <nav class="site-nav bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <button onclick="history.back()" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-800 text-sm font-medium">
+                    <span class="text-3xl leading-none">â†</span>
+                </button>
+
+                <div class="flex justify-center">
+                    <img src="sakaki-logo.jpg" alt="SAKAKI BIOGAS" class="h-16 w-auto">
+                </div>
+
+                <button id="menu-button" class="text-4xl text-emerald-700 hover:text-emerald-800">â‹®</button>
+                <div id="dropdown-menu" class="hidden absolute right-6 mt-2 bg-white shadow-2xl rounded-3xl py-4 w-56 z-50 border">
+                    <a href="index.html" class="block px-6 py-3 hover:bg-emerald-50">Home</a>
+                    <a href="about.html" class="block px-6 py-3 hover:bg-emerald-50">About</a>
+                    <a href="services.html" class="block px-6 py-3 hover:bg-emerald-50">Services</a>
+                    <a href="projects.html" class="block px-6 py-3 hover:bg-emerald-50">Projects</a>
+                    <a href="dashboard.html" class="block px-6 py-3 hover:bg-emerald-50">Dashboard</a>
+                    <a href="signup.html" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-up">Sign Up</a>
+                    <a href="signin.html" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-in">Sign In</a>
+                    <a href="#" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-out hidden">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="flex justify-between items-center mb-10">
+            <h1 class="heading text-5xl font-bold text-emerald-900">Admin Dashboard</h1>
+            <button onclick="loadUsers()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-4 rounded-3xl flex items-center gap-2">
+                <i class="fas fa-refresh"></i> Refresh
+            </button>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-emerald-100">
+                    <tr>
+                        <th class="px-6 py-5 text-left">Full Name</th>
+                        <th class="px-6 py-5 text-left">Email</th>
+                        <th class="px-6 py-5 text-left">Phone Number</th>
+                        <th class="px-6 py-5 text-left">Location</th>
+                        <th class="px-6 py-5 text-left">Source</th>
+                        <th class="px-6 py-5 text-left">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="users-body" class="divide-y text-sm">
+                    <!-- Data loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const BACKEND_URL = "https://sakaki-biogas.onrender.com";
+
+        // Menu (minimal since dashboard is hidden from main nav)
+        const menuBtn = document.getElementById('menu-button');
+        const dropdown = document.getElementById('dropdown-menu');
+        if (menuBtn && dropdown) {
+            menuBtn.addEventListener('click', (e) => { 
+                e.stopPropagation(); 
+                dropdown.classList.toggle('hidden'); 
+            });
+            document.addEventListener('click', () => dropdown.classList.add('hidden'));
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('users-body');
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-emerald-600">Loading users...</td></tr>`;
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/users`);
+                const users = await res.json();
+
+                let html = '';
+                if (users.length === 0) {
+                    html = `<tr><td colspan="6" class="text-center py-12 text-emerald-500">No users yet</td></tr>`;
+                } else {
+                    users.forEach(user => {
+                        html += `
+                            <tr class="hover:bg-emerald-50">
+                                <td class="px-6 py-5 font-medium">${user.fullName}</td>
+                                <td class="px-6 py-5">${user.email}</td>
+                                <td class="px-6 py-5">${user.phone}</td>
+                                <td class="px-6 py-5">${user.location || '-'}</td>
+                                <td class="px-6 py-5">${user.referral || '-'}</td>
+                                <td class="px-6 py-5 text-emerald-600">${new Date(user.createdAt).toLocaleString()}</td>
+                            </tr>`;
+                    });
+                }
+                tbody.innerHTML = html;
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-red-500">Could not connect to server.<br>Make sure backend is running.</td></tr>`;
+            }
+        }
+
+        // Load users when page opens
+        window.onload = loadUsers;
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKAKI BIOGAS - Natural Renewable Energy Centre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .heading { font-family: 'Playfair Display', sans-serif; }
+    </style>
+    <script src="auth.js"></script>
+    <script src="ai-chat.js"></script>
+</head>
+<body class="bg-emerald-50">
+
+        <!-- THEME PICKER -->
+        <div id="themePicker" class="theme-picker">
+            <button id="themeToggleBtn" class="theme-toggle" aria-label="Choose theme">ðŸŽ¨</button>
+            <div id="themePanel" class="theme-panel hidden" aria-hidden="true">
+                <div class="panel-header">Theme colors</div>
+                <div class="swatches">
+                    <button class="swatch" data-color="#10b981" style="background:#10b981"></button>
+                    <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+                    <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+                    <button class="swatch" data-color="#f43f5e" style="background:#f43f5e"></button>
+                    <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                    <button class="swatch" data-color="#6b7280" style="background:#6b7280"></button>
+                </div>
+                <div class="mode-toggle">
+                    <label><input type="checkbox" id="darkToggle"> Dark mode</label>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                const panel = document.getElementById('themePanel'), btn = document.getElementById('themeToggleBtn');
+                const swatches = document.querySelectorAll('.swatch'), darkToggle = document.getElementById('darkToggle');
+                function applyColor(c){ document.documentElement.style.setProperty('--emerald-700', c); localStorage.setItem('siteColor', c); }
+                function applyMode(d){ if(d){ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('siteDark','1'); } else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('siteDark'); } }
+                btn.addEventListener('click', ()=>{ panel.classList.toggle('hidden'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')); });
+                swatches.forEach(s=> s.addEventListener('click', (e)=> applyColor(e.target.dataset.color)));
+                darkToggle.addEventListener('change',(e)=> applyMode(e.target.checked));
+                // load saved
+                const savedColor = localStorage.getItem('siteColor'); if(savedColor) applyColor(savedColor);
+                const savedDark = localStorage.getItem('siteDark'); if(savedDark) { darkToggle.checked = true; applyMode(true); }
+            })();
+        </script>
+
+        <!-- COW LOADING ANIMATION -->
+        <div id="cowLoading" class="cow-loading-spinner">
+                <div class="cow-emoji">ðŸ„</div>
+                <div class="loading-text">LOADING</div>
+                <div class="loading-subtext">Powering up SAKAKI Biogas...</div>
+        </div>
+
+    <!-- NAV -->
+    <nav class="site-nav bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <button onclick="history.back()" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-800 text-sm font-medium">
+                    <span class="text-3xl leading-none">â†</span>
+                </button>
+
+                <div class="flex justify-center">
+                    <img src="sakaki-logo.jpg" alt="SAKAKI BIOGAS" class="h-16 w-auto">
+                </div>
+
+                <button id="menu-button" class="text-4xl text-emerald-700 hover:text-emerald-800">â‹®</button>
+            </div>
+
+            <div id="dropdown-menu" class="hidden absolute right-6 mt-2 bg-white shadow-2xl rounded-3xl py-4 w-56 z-50 border">
+                <a href="index.html" class="block px-6 py-3 hover:bg-emerald-50">Home</a>
+                <a href="about.html" class="block px-6 py-3 hover:bg-emerald-50">About</a>
+                <a href="services.html" class="block px-6 py-3 hover:bg-emerald-50">Services</a>
+                <a href="projects.html" class="block px-6 py-3 hover:bg-emerald-50">Projects</a>
+                <a href="dashboard.html" class="block px-6 py-3 hover:bg-emerald-50">Dashboard</a>
+                <a href="signup.html" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-up">Sign Up</a>
+                <a href="signin.html" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-in">Sign In</a>
+                <a href="#" class="block px-6 py-3 hover:bg-emerald-50 auth-sign-out hidden">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO CAROUSEL -->
+    <section class="relative h-screen overflow-hidden bg-black">
+        <div id="carousel" class="flex h-full transition-transform duration-1000 ease-in-out">
+            <img src="construction1.jpg" class="carousel-image w-full h-full object-cover flex-shrink-0" alt="Carousel">
+            <img src="construction2.jpg" class="carousel-image w-full h-full object-cover flex-shrink-0" alt="Carousel">
+            <img src="construction3.jpg" class="carousel-image w-full h-full object-cover flex-shrink-0" alt="Carousel">
+            <img src="construction4.jpg" class="carousel-image w-full h-full object-cover flex-shrink-0" alt="Carousel">
+            <img src="construction5.jpg" class="carousel-image w-full h-full object-cover flex-shrink-0" alt="Carousel">
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-emerald-900/70 flex items-center">
+            <div class="max-w-7xl mx-auto px-6 text-center text-white">
+                <h1 class="heading text-6xl md:text-7xl font-bold leading-tight mb-6">Clean Energy.<br><span class="text-amber-300">Kenyan Roots.</span></h1>
+                <p class="text-2xl mb-10">Expert Biogas Systems â€¢ Drainage â€¢ Sustainable Construction</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="signup.html" class="auth-sign-up btn-primary class="auth-sign-up"">Get Started</a>
+                    <a href="projects.html" class="btn-secondary">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTIONAL POSTERS -->
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <h2 class="heading text-4xl font-bold text-center text-emerald-900 mb-12">Why Choose SAKAKI BIOGAS?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <img src="WhatsApp Image 2026-06-17 at 11.19.02 (1).jpeg" alt="Promotional 1" class="rounded-3xl shadow-xl">
+            <img src="WhatsApp Image 2026-06-17 at 11.19.02.jpeg" alt="Promotional 2" class="rounded-3xl shadow-xl">
+            <img src="WhatsApp Image 2026-06-17 at 11.18.58.jpeg" alt="Promotional 3" class="rounded-3xl shadow-xl">
+        </div>
+    </div>
+
+    <!-- FEATURED PROJECTS SLIDER -->
+    <section class="py-16 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                <div>
+                    <h2 class="heading text-4xl font-bold text-emerald-900">Featured Projects</h2>
+                    <p class="text-emerald-600 mt-3 max-w-2xl">Swipe through our recent biogas and construction installations, then visit the projects page for more details.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="project-prev" class="slider-button slider-prev" aria-label="Previous project"><i class="fa fa-chevron-left"></i></button>
+                    <button id="project-next" class="slider-button slider-next" aria-label="Next project"><i class="fa fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="project-slider-wrapper overflow-hidden">
+                <div id="project-slider" class="project-slider">
+                    <article class="project-card">
+                        <img src="construction1.jpg" alt="Muranga High School Biogas">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Muranga High School Biogas</h3>
+                            <p class="text-sm text-emerald-600 mb-4">150mÂ³ institutional digester delivering clean cooking gas for school kitchens.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="construction2.jpg" alt="Laikipia East Community Project">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Laikipia East Community Project</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Multiple community units built for rural families and institutions.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="construction3.jpg" alt="Gituri ECD Biogas">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Gituri ECD Biogas</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Reliable biogas installation for early childhood education and community kitchens.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="construction4.jpg" alt="Village Digester Build">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Village Digester Build</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Strong digester walls built for long-term biogas performance.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="construction5.jpg" alt="Completed Biogas Dome">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Completed Biogas Dome</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A finished dome ready to transform waste into clean energy.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="construction6.jpg" alt="Installation Team Work">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Installation Team Work</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Our team on site completing a quality biogas build in Kenya.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-17 at 11.18.58.jpeg" alt="Farm Digester Site">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Farm Digester Site</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A site view showing the digester foundation and preparation work.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-17 at 11.19.02.jpeg" alt="Happy Customer Delivery">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Happy Customer Delivery</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Delivering sustainable energy solutions directly to our customers.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-17 at 11.19.02 (1).jpeg" alt="Certification Handover">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Certification Handover</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Official certificate presentation for a completed biogas installation.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.05.jpeg" alt="Kitchen Gas Stovetop">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Kitchen Gas Stovetop</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A clean gas burner in use, powered by home biogas production.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.06.jpeg" alt="Biogas Stove Fire">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Biogas Stove Fire</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A working biogas stove highlighting the benefits of renewable cooking fuel.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.07.jpeg" alt="Installation Handshake">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Installation Handshake</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A successful handover moment after a biogas system installation.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.10.jpeg" alt="Digester Entry Site">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Digester Entry Site</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Groundwork and inlet setup for an active biogas digester.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.11.jpeg" alt="Team Site Visit">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Team Site Visit</h3>
+                            <p class="text-sm text-emerald-600 mb-4">Our crew evaluating site conditions to ensure the best digester layout.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <img src="WhatsApp Image 2026-06-18 at 19.31.12.jpeg" alt="Customer Award Photo">
+                        <div class="project-card-content">
+                            <h3 class="text-2xl font-bold mb-3 text-emerald-900">Customer Award Photo</h3>
+                            <p class="text-sm text-emerald-600 mb-4">A client receives recognition after a successful renewable energy upgrade.</p>
+                            <a href="projects.html" class="btn-secondary inline-flex items-center">View Project</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA BUTTONS -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-emerald-700 font-medium mb-8">Follow Us</p>
+            <div class="flex justify-center gap-8 text-5xl">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/254723421759" target="_blank" class="text-green-500 hover:text-green-600 transition">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/safety/go/?url=https%3A%2F%2Flnkd%2Ein%2FeS3FJqct&urlhash=nPEO&mt=rc5qQOkL0em_BAcbdmtVbfDr5sVKeGe4_yNI8gA2Tai1uavzrj8LNDyGWKkAJw6giHIISbbnVzEt8rHA9KGTpeFQIcMDbPjA8lEx7L9tbSZ4_lG8RMx7yuAkAw&isSdui=true" target="_blank" class="text-blue-600 hover:text-blue-700 transition">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <!-- YouTube -->
+                <a href="https://youtube.com/shorts/KmszWqVioRo?si=7n2WnJjRNtzN53ej" target="_blank" class="text-red-600 hover:text-red-700 transition">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <!-- TikTok -->
+                <a href="https://vt.tiktok.com/ZSxsj3jsm/" target="_blank" class="text-black hover:text-gray-800 transition">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/share/p/1DNy3NgN7i/" target="_blank" class="text-blue hover:text-white-800 transition">
+                    <i class="fab fa-facebook"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-12 grid gap-8 md:grid-cols-3">
+            <div>
+                <p class="heading text-2xl font-bold text-white">Sakaki Biogas</p>
+                <p class="mt-4 text-sm text-emerald-100 max-w-md">Renewable energy systems, sustainable construction and community-first biogas solutions for Kenyan homes and institutions.</p>
+            </div>
+            <div>
+                <p class="font-semibold text-white mb-4">Quick links</p>
+                <div class="space-y-2 text-sm">
+                    <a href="index.html" class="btn-link block">Home</a>
+                    <a href="about.html" class="btn-link block">About</a>
+                    <a href="services.html" class="btn-link block">Services</a>
+                    <a href="projects.html" class="btn-link block">Projects</a>
+                </div>
+            </div>
+            <div>
+                <p class="font-semibold text-white mb-4">Contact</p>
+                <p class="text-sm text-emerald-100">P.O. Box 147-60100, Embu</p>
+                <p class="text-sm text-emerald-100 mt-2">+254 723 421 759</p>
+                <p class="text-sm text-emerald-100 mt-2">sakakinaturalrenewable@gmail.com</p>
+                <div class="mt-4 flex items-center gap-4">
+                    <a href="https://wa.me/254723421759" target="_blank" class="text-emerald-100 hover:text-white text-2xl" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://youtube.com/shorts/KmszWqVioRo?si=7n2WnJjRNtzN53ej" target="_blank" class="text-emerald-100 hover:text-white text-2xl" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/15 py-4 text-center footer-note">Â© 2026 Sakaki Biogas. Built for clean energy.</div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/254723421759" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl z-50 text-4xl transition hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Cow Loading Animation - Show immediately and hide after page loads
+        const cowLoading = document.getElementById('cowLoading');
+        
+        // Hide animation when page fully loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 600);
+            });
+        } else {
+            cowLoading.classList.add('hidden');
+        }
+
+        // Also hide on window load for cached pages
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                cowLoading.classList.add('hidden');
+            }, 600);
+        });
+
+        // Hide when clicking back button
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                setTimeout(() => {
+                    cowLoading.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Menu
+        const menuBtn = document.getElementById('menu-button');
+        const dropdown = document.getElementById('dropdown-menu');
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('hidden'); });
+        document.addEventListener('click', () => dropdown.classList.add('hidden'));
+
+        // Carousel Animation
+        let currentIndex = 0;
+        const carousel = document.getElementById('carousel');
+        const images = carousel.querySelectorAll('img').length;
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % images;
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }, 4000);
+
+        // Featured Project Slider Controls
+        const projectWrapper = document.querySelector('.project-slider-wrapper');
+        const projectNext = document.getElementById('project-next');
+        const projectPrev = document.getElementById('project-prev');
+
+        function scrollProjects(direction) {
+            const card = document.querySelector('.project-card');
+            if (!card) return;
+            const cardWidth = card.offsetWidth + 24;
+            projectWrapper.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+        }
+
+        projectNext.addEventListener('click', () => scrollProjects(1));
+        projectPrev.addEventListener('click', () => scrollProjects(-1));
+
+        let projectAuto = setInterval(() => {
+            if (projectWrapper.scrollLeft + projectWrapper.clientWidth >= projectWrapper.scrollWidth - 1) {
+                projectWrapper.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                scrollProjects(1);
+            }
+        }, 5000);
+
+        projectWrapper.addEventListener('mouseover', () => clearInterval(projectAuto));
+        projectWrapper.addEventListener('mouseout', () => {
+            projectAuto = setInterval(() => {
+                if (projectWrapper.scrollLeft + projectWrapper.clientWidth >= projectWrapper.scrollWidth - 1) {
+                    projectWrapper.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    scrollProjects(1);
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,37 @@
+<!-- THEME PICKER SNIPPET START -->
+
+    <!-- THEME PICKER -->
+    <div id="themePicker" class="theme-picker">
+      <button id="themeToggleBtn" class="theme-toggle" aria-label="Choose theme">🎨</button>
+      <div id="themePanel" class="theme-panel hidden" aria-hidden="true">
+        <div class="panel-header">Theme colors</div>
+        <div class="swatches">
+          <button class="swatch" data-color="#10b981" style="background:#10b981"></button>
+          <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+          <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+          <button class="swatch" data-color="#f43f5e" style="background:#f43f5e"></button>
+          <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+          <button class="swatch" data-color="#6b7280" style="background:#6b7280"></button>
+        </div>
+        <div class="mode-toggle">
+          <label><input type="checkbox" id="darkToggle"> Dark mode</label>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        const panel = document.getElementById('themePanel'), btn = document.getElementById('themeToggleBtn');
+        const swatches = document.querySelectorAll('.swatch'), darkToggle = document.getElementById('darkToggle');
+        function applyColor(c){ document.documentElement.style.setProperty('--emerald-700', c); localStorage.setItem('siteColor', c); }
+        function applyMode(d){ if(d){ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('siteDark','1'); } else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('siteDark'); } }
+        btn.addEventListener('click', ()=>{ panel.classList.toggle('hidden'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')); });
+        swatches.forEach(s=> s.addEventListener('click', (e)=> applyColor(e.target.dataset.color)));
+        darkToggle.addEventListener('change',(e)=> applyMode(e.target.checked));
+        // load saved
+        const savedColor = localStorage.getItem('siteColor'); if(savedColor) applyColor(savedColor);
+        const savedDark = localStorage.getItem('siteDark'); if(savedDark) { darkToggle.checked = true; applyMode(true); }
+      })();
+    </script>
+
+<!-- THEME PICKER SNIPPET END -->
